@@ -1,0 +1,17 @@
+**/.private/
+**/.env*
+!**/.env.example
+**/node_modules/
+**/.venv/
+**/dist/
+**/data/
+**/logs/
+**/__pycache__/
+*.log
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.map
+*.tar.gz

@@ -1,0 +1,68 @@
+/* Shared shell for console, administration and compatible legacy routes. */
+.toolkit-shell { height: 100vh; height: 100dvh; display: flex; }
+.toolkit-shell .sider { width: var(--sidebar-width); flex: none; display: flex; flex-direction: column; background: var(--color-nav-bg); border-right: 1px solid var(--color-nav-border); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .brand { display: flex; flex-direction: column; gap: 8px; padding: 24px 20px; color: var(--color-text-primary); cursor: pointer; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .brand-name { font-size: var(--font-size-card-title); font-weight: 600; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .brand-badge { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; border-radius: 6px; padding: 2px 6px; background: var(--color-selected-bg); color: var(--color-selected-text); font-size: var(--font-size-meta); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .nav { flex: 1; min-height: 0; padding: 0 12px 16px; overflow-y: auto; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .nav-head { padding: 16px 12px 8px; font-size: var(--font-size-meta); color: var(--color-text-tertiary); font-weight: 400; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .item { min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 4px; border-radius: 10px; font-size: var(--font-size-menu); font-weight: var(--font-weight-menu); line-height: 1.5; color: var(--color-text-primary); cursor: pointer; text-decoration: none; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .item > svg { flex: none; color: var(--color-icon-muted); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .item:hover { background: var(--color-list-hover); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .item.active > svg { color: var(--color-selected-text); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .item.active { background: var(--color-selected-bg); color: var(--color-selected-text); font-weight: 600; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .nav-copy { min-width: 0; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .acct { display: grid; gap: 10px; padding: 16px; border-top: 1px solid var(--color-nav-border); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-label); color: var(--color-text-primary); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-balance { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--font-size-meta); font-variant-numeric: tabular-nums; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-balance b { font-weight: 600; color: var(--color-text-primary); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-expiry { color: var(--color-warning-normal); font-size: var(--font-size-meta); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .acct .el-dropdown { display: block; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-trigger { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 42px; border: 1px solid var(--color-border-secondary); border-radius: var(--radius-m); padding: 8px 10px; background: var(--color-control-bg); color: var(--color-text-primary); font-size: var(--font-size-menu); font-weight: 500; cursor: pointer; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-trigger > svg { flex: none; color: var(--color-icon-muted); }
+:is(.toolkit-shell, .toolkit-nav-drawer) .account-chevron { margin-left: auto; }
+:is(.toolkit-shell, .toolkit-nav-drawer) .user { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--font-size-meta); }
+:is(.toolkit-shell, .toolkit-nav-drawer) :is(.logout,.back-link,.site-link) { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--color-text-secondary); font-size: var(--font-size-label); font-weight: 500; cursor: pointer; text-decoration: none; }
+:is(.toolkit-shell, .toolkit-nav-drawer) :is(.back-link,.site-link) { justify-content: center; border: 1px solid var(--color-border-secondary); border-radius: var(--radius-m); padding: 8px; }
+.toolkit-shell .work { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--color-page-bg); overflow-y: auto; }
+:is(.admin-shell,.legacy-shell) > .work { display: block; padding: 32px; }
+.toolkit-shell .topbar { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 32px; border-bottom: 1px solid var(--color-border-primary); background: var(--color-page-bg); }
+.toolkit-shell .topbar-label { font-size: var(--font-size-label); color: var(--color-text-tertiary); }
+.toolkit-shell .sp { flex: 1; }
+.toolkit-shell .content { flex: 1; min-height: 0; overflow-y: auto; padding: 32px; }
+.toolkit-shell .content > :first-child { width: 100%; }
+.toolkit-shell .mtop { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--color-page-bg); border-bottom: 1px solid var(--color-border-primary); }
+.toolkit-shell .brand-m { color: var(--color-text-primary); font-size: var(--font-size-label); font-weight: 600; }
+.toolkit-shell .icon-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--color-text-primary); cursor: pointer; }
+.toolkit-shell .icon-button:hover { background: var(--color-selected-bg); }
+.toolkit-shell .renew-banner { display: flex; flex: none; align-items: center; gap: 12px; padding: 12px 32px; background: var(--color-warning-bg); color: var(--color-warning-normal); font-size: var(--font-size-meta); }
+.toolkit-shell .renew-banner > span { flex: 1; }
+.toolkit-shell .renew-banner svg { flex: none; }
+
+/* The account menu is teleported outside the shell; scope it with its own class. */
+.account-menu .el-dropdown-menu__item { min-height: 44px; padding: 10px 16px; gap: 10px; font-size: var(--font-size-menu); font-weight: 500; line-height: 1.5; color: var(--color-text-primary); }
+.account-menu .el-dropdown-menu__item > svg { flex: none; color: var(--color-icon-muted); }
+.account-menu .el-dropdown-menu__item.is-current { color: var(--color-selected-text); background: var(--color-selected-bg); font-weight: 600; }
+.account-menu .el-dropdown-menu__item.is-current > svg { color: var(--color-selected-text); }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .toolkit-shell .sider { width: 80px; }
+  .toolkit-shell .sider .brand { align-items: center; padding: 24px 8px; }
+  .toolkit-shell .sider .brand-name, .toolkit-shell .sider .brand-badge, .toolkit-shell .sider .brand-logo .brand-name, .toolkit-shell .sider .nav-head, .toolkit-shell .sider .item > span, .toolkit-shell .sider .account-summary, .toolkit-shell .sider .account-balance { display: none; }
+  .toolkit-shell .sider .acct { padding: 12px; }
+  .toolkit-shell .sider .user { font-size: 0; justify-content: center; }
+  .toolkit-shell .sider .user .logout { font-size: 0; justify-content: center; min-width: 44px; min-height: 44px; }
+  .toolkit-shell .sider .account-trigger, .toolkit-shell .sider .back-link, .toolkit-shell .sider .site-link { font-size: 0; justify-content: center; padding: 10px; }
+  .toolkit-shell .sider .account-chevron { display: none; }
+  .toolkit-shell .sider .nav { padding: 0 12px; }
+  .toolkit-shell .sider .item { justify-content: center; padding: 12px; }
+  .toolkit-shell .content, :is(.admin-shell,.legacy-shell) > .work { padding: 24px; }
+}
+@media (max-width: 768px) {
+  .toolkit-shell { flex-direction: column; }
+  .toolkit-shell .work { width: 100%; }
+  .toolkit-shell .content, :is(.admin-shell,.legacy-shell) > .work { padding: 20px 16px max(24px, env(safe-area-inset-bottom)); }
+  .toolkit-shell .mtop { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .toolkit-shell .renew-banner { flex-wrap: wrap; padding: 12px 16px; }
+  .toolkit-shell .renew-banner > span { flex: 1 1 80%; }
+}

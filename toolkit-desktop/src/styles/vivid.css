@@ -1,0 +1,19 @@
+/* Brand accents are reserved for discovery and primary actions. */
+:root {
+ --brand-blue:#2563eb; --brand-purple:#9333ea; --grad-primary:linear-gradient(110deg,#2563eb 0%,#9333ea 100%);
+ --grad-primary-hover:linear-gradient(110deg,#1d4ed8 0%,#7e22ce 100%); --grad-page:#fff;
+ --grad-hero:linear-gradient(115deg,#eef9ff 0%,#f0f0ff 55%,#faf0ff 100%); --grad-shadow:0 4px 12px rgba(105,65,198,.16);
+}
+.grad-text { background:var(--grad-primary); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link),.btn-grad { background:var(--grad-primary); border-color:transparent; color:#fff; box-shadow:var(--grad-shadow); transition:background .15s,box-shadow .15s; }
+.el-button--primary:not(.is-disabled):not(.is-plain):not(.is-text):not(.is-link):hover,.btn-grad:not(:disabled):hover { background:var(--grad-primary-hover); }
+.el-button--primary.is-disabled,.el-button--primary.is-disabled:hover,.btn-grad:disabled { background:#e4e7ec !important; border-color:#e4e7ec !important; color:#686b70 !important; box-shadow:none !important; cursor:not-allowed; }
+.el-button--primary.is-plain { background:#faf8ff; color:#6941c6; border-color:#d6c8f2; box-shadow:none; }
+.el-button--primary.is-text,.el-button--primary.is-link { background:transparent; color:#6941c6; box-shadow:none; }
+.vivid-card { border:1px solid #e4e7ec; border-radius:16px; box-shadow:none; background:#fff; transition:border-color .16s,box-shadow .16s; }
+.vivid-card:hover { border-color:#d6c8f2; box-shadow:0 4px 16px rgba(16,24,40,.05); }
+.vc-blue,.vc-green,.vc-purple,.vc-amber,.vc-rose,.vc-indigo { background:#fff; }
+.vtile { width:56px; height:56px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; }
+.vt-blue { background:var(--category-insights); } .vt-green { background:var(--category-download); } .vt-purple { background:var(--category-human); }
+.vt-amber { background:var(--category-video); } .vt-rose { background:var(--category-image); } .vt-indigo { background:#7364cf; }
+.vivid-badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#f0ebff; color:#6941c6; font-size:var(--font-meta); font-weight:600; }

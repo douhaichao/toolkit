@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "pipeline_version": "selectable-keyframes-v2",
+  "source_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "duration_ms": 69000,
+  "analysis_depth": "standard",
+  "requested_outputs": ["prompt", "storyboard", "transcript"],
+  "audio_state": "available",
+  "artifacts": [
+    {
+      "client_id": "frame-001",
+      "role": "visual_frame",
+      "content_type": "image/jpeg",
+      "size_bytes": 12000,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "timestamp_ms": 1000
+    },
+    {
+      "client_id": "audio-001",
+      "role": "asr_media",
+      "content_type": "audio/mp4",
+      "size_bytes": 550000,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "文案随时编辑，参考声音与形象集中设置，画幅和报价清楚": "Edit your script anytime. Set the reference voice, appearance and frame size in one place, with clear pricing.",
+  "新版数字人口播界面：可编辑口播文案、参考声音与形象、画幅与费用设置": "Updated digital presenter interface: editable script, reference voice and appearance, frame size and pricing.",
+  "提示词、模型与画幅集中设置，支持逐条批量生成": "Set the prompt, model and frame size in one place, with sequential batch generation.",
+  "当前桌面前端文生视频界面：画面提示词、模型、画幅与批量生成选项": "Current desktop frontend for text-to-video: visual prompt, model, frame size and batch generation options.",
+  "上传本地视频，查看支持范围与费用后处理超清增强": "Upload a local video, review supported formats and pricing, then start enhancement.",
+  "当前桌面前端视频超清界面：本地视频上传、支持范围与费用说明": "Current desktop frontend for video enhancement: local upload, supported formats and pricing information.",
+  "约一分钟看懂新版创作流程：编辑口播文案、选择形象与参考音色、设置画幅并查看报价，末尾展示平台已有真实样片。": "Explore the updated workflow in about a minute: edit a script, choose an appearance and reference voice, set the frame size and review pricing. The final example is a real video previously created on the platform.",
+  "新版创作流程演示：可编辑文案、形象与参考音色、画幅和报价，末尾为平台已有真实样片": "Updated workflow demo: editable script, appearance and reference voice, frame size and pricing, ending with a real video previously created on the platform.",
+  "中文字幕": "Chinese subtitles",
+  "英文字幕": "English subtitles",
+  "当前桌面前端界面预览（2026-10-06）；实际功能及发布能力以下载版本和发布说明为准。": "Current desktop frontend preview (2026-10-06). Available features and publishing capabilities depend on the downloaded version and release notes.",
+  "当前桌面前端界面预览；具体功能与版本以发布说明为准。": "Current desktop frontend preview. Available features and versions depend on the release notes.",
+  "：在电脑上跑数字人合成与 AI 创作的长任务、批量任务，并可用 CYOK 绑定你自己的模型 Key，调用与费用走你的云账户。": ": Run longer digital presenter and AI creation tasks, including batches, on your computer. CYOK lets you connect your own model key, with requests and charges handled through your cloud account."
+}

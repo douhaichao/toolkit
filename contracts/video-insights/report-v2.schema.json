@@ -1,0 +1,515 @@
+{
+  "$defs": {
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "purpose": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "visual_evidence": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Visual Evidence",
+          "type": "string"
+        },
+        "speech_evidence": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Speech Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_ms",
+        "end_ms",
+        "purpose",
+        "visual_evidence",
+        "speech_evidence"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "evidence_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "visual",
+            "asr",
+            "ocr",
+            "audio"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approximate"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_ms",
+        "end_ms",
+        "evidence_id",
+        "source",
+        "text",
+        "precision"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Hook": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "why_it_works": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Why It Works",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "evidence",
+        "start_ms",
+        "why_it_works"
+      ],
+      "title": "Hook",
+      "type": "object"
+    },
+    "OverallPrompt": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "creative_additions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Creative Additions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "evidence_ids",
+        "creative_additions"
+      ],
+      "title": "OverallPrompt",
+      "type": "object"
+    },
+    "PromptBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "zh",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "overall": {
+          "$ref": "#/$defs/OverallPrompt"
+        },
+        "shots": {
+          "items": {
+            "$ref": "#/$defs/ShotPrompt"
+          },
+          "maxItems": 120,
+          "minItems": 1,
+          "title": "Shots",
+          "type": "array"
+        },
+        "negative_prompt": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Negative Prompt"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "language",
+        "overall",
+        "shots",
+        "limitations"
+      ],
+      "title": "PromptBundle",
+      "type": "object"
+    },
+    "ShotPrompt": {
+      "additionalProperties": false,
+      "properties": {
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "shot_id": {
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+          "title": "Shot Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "dialogue_segment_ids": {
+          "items": {
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Dialogue Segment Ids",
+          "type": "array"
+        },
+        "creative_additions": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Creative Additions",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start_ms",
+        "end_ms",
+        "shot_id",
+        "text",
+        "evidence_ids",
+        "dialogue_segment_ids",
+        "creative_additions",
+        "limitations"
+      ],
+      "title": "ShotPrompt",
+      "type": "object"
+    },
+    "Structure": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Pattern",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "maxItems": 120,
+          "minItems": 1,
+          "title": "Beats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pattern",
+        "beats"
+      ],
+      "title": "Structure",
+      "type": "object"
+    },
+    "Topic": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "angle": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Angle",
+          "type": "string"
+        },
+        "hook": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Hook",
+          "type": "string"
+        },
+        "outline": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 3,
+          "title": "Outline",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "angle",
+        "hook",
+        "outline"
+      ],
+      "title": "Topic",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "positioning": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Positioning",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "hook": {
+      "$ref": "#/$defs/Hook"
+    },
+    "structure": {
+      "$ref": "#/$defs/Structure"
+    },
+    "visual_language": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Visual Language",
+      "type": "string"
+    },
+    "audience": {
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Audience",
+      "type": "array"
+    },
+    "why_it_works": {
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Why It Works",
+      "type": "array"
+    },
+    "reusable_assets": {
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Reusable Assets",
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Risks",
+      "type": "array"
+    },
+    "topic_ideas": {
+      "items": {
+        "$ref": "#/$defs/Topic"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Topic Ideas",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "prompt_bundle": {
+      "$ref": "#/$defs/PromptBundle"
+    },
+    "prompt_version": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Version"
+    },
+    "analysis_goal": {
+      "anyOf": [
+        {
+          "enum": [
+            "content_strategy",
+            "product_conversion",
+            "storytelling"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Analysis Goal"
+    }
+  },
+  "required": [
+    "schema_version",
+    "positioning",
+    "summary",
+    "hook",
+    "structure",
+    "visual_language",
+    "audience",
+    "why_it_works",
+    "reusable_assets",
+    "risks",
+    "topic_ideas",
+    "evidence",
+    "prompt_bundle"
+  ],
+  "title": "Report",
+  "type": "object"
+}

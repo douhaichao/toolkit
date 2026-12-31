@@ -1,0 +1,24 @@
+{
+  "name": "xiats-web",
+  "private": true,
+  "type": "module",
+  "version": "0.3.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --manifest",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.7.2",
+    "element-plus": "^2.7.6",
+    "lucide-vue-next": "^0.577.0",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.31",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.5",
+    "vite": "^5.3.3"
+  }
+}

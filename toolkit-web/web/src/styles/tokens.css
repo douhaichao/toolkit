@@ -1,0 +1,163 @@
+/* Toolkit shared visual language · DESIGN-SYSTEM.md */
+:root {
+  --primitive-gray-1: #f8f9fc;
+  --primitive-gray-2: #f2f4f7;
+  --primitive-gray-3: #e4e7ec;
+  --primitive-gray-4: #d0d5dd;
+  --primitive-gray-5: #98a2b3;
+  --primitive-gray-6: #686b70;
+  --primitive-gray-7: #4b4d52;
+  --primitive-gray-8: #4b4d52;
+  --primitive-gray-9: #0e1318;
+  --primitive-gray-10: #0e1318;
+  --primitive-brand-6: #6941c6;
+  --primitive-light-brown-1: #faf8ff;
+  --primitive-light-brown-3: #f0ebff;
+  --primitive-light-brown-4: #e4dafb;
+  --color-success-normal: #2f7613;
+  --color-success-bg: #eaf4e7;
+  --color-error-normal: #b53333;
+  --color-error-bg: #fff0f0;
+  --color-warning-normal: #946200;
+  --color-warning-bg: #fff7e6;
+  --color-info-normal: #2563bd;
+  --color-info-bg: #edf4ff;
+  --color-text-primary: #0e1318;
+  --color-text-secondary: #4b4d52;
+  --color-text-tertiary: #686b70;
+  --color-text-quaternary: #686b70;
+  --color-text-brand: #6941c6;
+  --color-border-primary: #e4e7ec;
+  --color-border-secondary: #e4e7ec;
+  --color-fill-primary: #f8f9fc;
+  --color-fill-white: #fff;
+  --color-page-bg: #fff;
+  --color-control-bg: #fff;
+  --color-card-hover-border: #c5b4ec;
+  --color-focus-ring: #b69de9;
+  --color-list-hover: #f2edfc;
+  --color-nav-bg: #faf8ff;
+  --color-nav-border: #eee9f7;
+  /* 历史页面以 var(--x, 后备色) 引用、此前未定义的别名：浅色值取原后备值，深色层在下方另给对应值，
+     否则后备的浅色会被带进深色页面（白底、浅灰边） */
+  --color-border: #e5e7eb;
+  --color-primary: #2563eb;
+  --color-bg-soft: #fafafa;
+  --color-bg-primary: #fff;
+  --color-error: #b53333;
+  --color-selected-bg: #f0ebff;
+  --color-selected-text: #6941c6;
+  --color-icon-muted: #7c669c;
+  --color-category-insights: #456de5;
+  --color-category-human: #8b3df3;
+  --color-category-image: #ee37a2;
+  --color-category-video: #ef7b24;
+  --color-category-download: #00a9b2;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --font-size-display: 40px;
+  --font-size-page-title: 32px;
+  --font-size-section-title: 24px;
+  --font-size-card-title: 18px;
+  --font-size-body: 16px;
+  --font-size-reading: 16px;
+  --font-size-label: 15px;
+  --font-size-menu: 16px;
+  --font-weight-menu: 500;
+  --font-size-meta: 14px;
+  --font-size-dense: 16px;
+  --font-size-metric: 28px;
+  --line-height-body: 1.6;
+  --line-height-reading: 1.75;
+  --font-weight-body: 400;
+  --font-weight-label: 600;
+  --font-weight-title: 700;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --radius-s: 8px;
+  --radius-m: 10px;
+  --radius-lg: 16px;
+  --radius-hero: 24px;
+  --radius-pill: 999px;
+  --sidebar-width: 232px;
+  --control-height: 42px;
+  --shadow-bottom: 0 2px 8px rgba(24, 34, 48, .04);
+  --shadow-top: 0 8px 32px rgba(24, 34, 48, .12);
+}
+@media (max-width: 768px) {
+  :root { --font-size-display: 32px; --font-size-page-title: 28px; }
+}
+
+/*
+ * 深色秀场层 · DESIGN-SYSTEM.md 第9章。
+ * 只在 .theme-dark 作用域内重定义语义变量，上面的浅色值不动。路由声明 meta.theme = 'dark' 时，
+ * src/themeLayer.js 把类挂到 <html>，挂在 body 上的 Element Plus 弹层随之切换。
+ * 写成 :root.theme-dark 是为了在同一元素上稳压 :root 的浅色值，与样式文件的加载顺序无关。
+ */
+:root.theme-dark, .theme-dark {
+  color-scheme: dark;
+  --dark-bg: #050508;
+  --dark-surface: #101014;
+  --dark-surface-raised: #17171d;
+  --dark-sidebar: #0b0b10;
+  --dark-border: rgba(255, 255, 255, .08);
+  --dark-border-strong: rgba(255, 255, 255, .16);
+  /* 表单／价格卡主按钮：浅蓝实心＋深字；媒体卡上的 CTA：白色胶囊＋黑字 */
+  --color-cta-bg: #c7d2fe;
+  --color-cta-bg-hover: #dde4fe;
+  --color-cta-bg-active: #b3bde5;
+  --color-cta-text: #0b0b12;
+  --color-cta-pill-bg: #fff;
+  --color-cta-pill-bg-hover: #e6e7ec;
+  --color-cta-pill-text: #0b0b12;
+  /* 氛围光与细网格只作装饰，不承载信息；用法 background: var(--glow-brand), var(--grid-lines), var(--dark-bg) */
+  --glow-brand: radial-gradient(60% 55% at 50% 0%, rgba(37, 99, 235, .32) 0%, rgba(147, 51, 234, .18) 45%, transparent 80%);
+  --grid-lines: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 56px 56px;
+  --radius-media: 28px;
+
+  --color-page-bg: var(--dark-bg);
+  --color-fill-white: var(--dark-surface);   /* 语义是“内容面”，深色下即卡面 */
+  --color-fill-primary: var(--dark-surface-raised);
+  --color-control-bg: rgba(255, 255, 255, .04);
+  --color-card-hover-border: rgba(199, 210, 254, .32);
+  --color-focus-ring: #a5b4fc;
+  --color-text-primary: #f5f6f8;
+  --color-text-secondary: #a7abb3;
+  /* 14px 元信息在卡面上需 ≥4.5:1，#6e7278 只有 3.9:1，故只留给占位、禁用和装饰 */
+  --color-text-tertiary: #8e939b;
+  --color-text-quaternary: #6e7278;
+  --color-text-brand: #c7d2fe;
+  --color-border-primary: var(--dark-border);
+  --color-border-secondary: var(--dark-border);
+  --color-list-hover: rgba(255, 255, 255, .06);
+  --color-nav-bg: var(--dark-sidebar);
+  --color-nav-border: rgba(255, 255, 255, .06);
+  --color-selected-bg: rgba(255, 255, 255, .1);
+  --color-selected-text: #fff;
+  --color-icon-muted: #8e939b;
+  --color-success-normal: #6bcb77;
+  --color-success-bg: rgba(107, 203, 119, .14);
+  --color-error-normal: #ff7b7b;
+  --color-error-bg: rgba(255, 123, 123, .14);
+  --color-warning-normal: #f2b84b;
+  --color-warning-bg: rgba(242, 184, 75, .14);
+  --color-info-normal: #8fb3ff;
+  --color-info-bg: rgba(143, 179, 255, .14);
+  /* 功能身份色语义不变，深色下亮度提高一档 */
+  --color-category-insights: #7b96f2;
+  --color-category-human: #a874f7;
+  --color-category-image: #f46bbb;
+  --color-category-video: #f6995a;
+  --color-category-download: #2cc5cd;
+  --shadow-bottom: 0 2px 8px rgba(0, 0, 0, .45);
+  --shadow-top: 0 16px 48px rgba(0, 0, 0, .6);
+  --color-border: rgba(255, 255, 255, .1);
+  --color-primary: #c7d2fe;
+  --color-bg-soft: rgba(255, 255, 255, .04);
+  --color-bg-primary: var(--dark-surface);
+  --color-error: var(--color-error-normal);
+}

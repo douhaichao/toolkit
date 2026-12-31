@@ -1,0 +1,112 @@
+/* Brand accents are reserved for actions, hero backgrounds and category icons. */
+:root {
+  --brand-blue: #2563eb;
+  --brand-purple: #9333ea;
+  --grad-primary: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
+  --grad-primary-hover: linear-gradient(135deg, #1d4ed8 0%, #7e22ce 100%);
+  --grad-page: linear-gradient(120deg, #edf8ff 0%, #f1edff 65%, #f8f6ff 100%);
+  --grad-shadow: 0 4px 12px rgba(105, 65, 198, .14);
+}
+.grad-text {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link), .btn-grad {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--grad-shadow);
+}
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):hover, .btn-grad:hover {
+  background: var(--grad-primary-hover);
+}
+.el-button--primary.is-plain { background: #fff; color: var(--color-selected-text); border-color: #d9ccf7; }
+.el-button--primary.is-disabled { opacity: .5; box-shadow: none; }
+.vivid-card {
+  background: var(--color-fill-white);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  transition: border-color .16s, box-shadow .16s;
+}
+a.vivid-card:hover, button.vivid-card:hover, .vivid-card.is-hover-shadow:hover {
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-bottom);
+}
+.vc-blue, .vc-green, .vc-purple, .vc-amber, .vc-rose, .vc-indigo { background: var(--color-fill-white); }
+.vtile {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.vtile > svg { width: 32px; height: 32px; }
+.vt-blue, .vt-indigo { background: var(--color-category-insights); }
+.vt-green { background: var(--color-category-download); }
+.vt-purple { background: var(--color-category-human); }
+.vt-amber { background: var(--color-category-video); }
+.vt-rose { background: var(--color-category-image); }
+.vivid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-selected-bg);
+  color: var(--color-selected-text);
+  font-size: var(--font-size-meta);
+  font-weight: 600;
+}
+
+/* 媒体卡上的白色胶囊 CTA（DESIGN-SYSTEM.md 9.2），叠在视频／图片上使用，两层通用。 */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-cta-pill-bg, #fff);
+  color: var(--color-cta-pill-text, #0b0b12);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .16s;
+}
+.btn-pill:hover { background: var(--color-cta-pill-bg-hover, #e6e7ec); }
+
+/* 深色秀场层：主行动改浅蓝实底＋深字，渐变只留给氛围光与品牌；功能图标改发光描边芯片。 */
+:root.theme-dark, .theme-dark {
+  --grad-page: radial-gradient(90% 140% at 0% 0%, rgba(37, 99, 235, .24), transparent 62%), radial-gradient(80% 140% at 100% 0%, rgba(147, 51, 234, .22), transparent 62%), #0d0d13;
+  --grad-shadow: none;
+}
+.theme-dark .el-button--primary:not(.is-plain):not(.is-text):not(.is-link), .theme-dark .btn-grad {
+  background: var(--color-cta-bg);
+  border-color: transparent;
+  color: var(--color-cta-text);
+  box-shadow: none;
+}
+.theme-dark .el-button--primary:not(.is-plain):not(.is-text):not(.is-link):hover, .theme-dark .btn-grad:hover { background: var(--color-cta-bg-hover); }
+.theme-dark .el-button--primary:not(.is-plain):not(.is-text):not(.is-link):active, .theme-dark .btn-grad:active { background: var(--color-cta-bg-active); }
+.theme-dark .el-button--primary.is-plain { background: transparent; color: var(--color-text-brand); border-color: rgba(199, 210, 254, .36); }
+.theme-dark .el-button--primary.is-plain:not(.is-disabled):hover { background: rgba(199, 210, 254, .1); border-color: rgba(199, 210, 254, .6); }
+.theme-dark .vtile { position: relative; background: transparent; }
+.theme-dark .vtile::before, .theme-dark .vtile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.theme-dark .vtile::before { background: currentColor; opacity: .16; }
+.theme-dark .vtile::after { box-shadow: inset 0 0 0 1px currentColor, 0 0 20px currentColor; opacity: .4; }
+.theme-dark .vtile > svg { position: relative; }
+.theme-dark :is(.vt-blue, .vt-indigo) { color: var(--color-category-insights); }
+.theme-dark .vt-green { color: var(--color-category-download); }
+.theme-dark .vt-purple { color: var(--color-category-human); }
+.theme-dark .vt-amber { color: var(--color-category-video); }
+.theme-dark .vt-rose { color: var(--color-category-image); }

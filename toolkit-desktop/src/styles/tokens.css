@@ -1,0 +1,23 @@
+/* Shared creative workspace foundation. See /DESIGN-SYSTEM.md. */
+:root {
+ --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+ --font-display: 40px; --line-display: 48px; --font-page-title: 32px; --line-page-title: 40px;
+ --font-section-title: 24px; --line-section-title: 32px; --font-card-title: 18px; --line-card-title: 26px;
+ --font-body: 16px; --line-body: 26px; --font-label: 15px; --line-label: 24px; --font-meta: 14px; --line-meta: 22px;
+ --font-menu: 16px; --line-menu: 24px; --font-weight-body: 400; --font-weight-menu: 500; --font-weight-label: 600; --font-weight-heading: 700;
+ --primitive-gray-1: #f8f9fc; --primitive-gray-2: #f2f4f7; --primitive-gray-3: #e4e7ec; --primitive-gray-4: #d0d5dd;
+ --primitive-gray-5: #98a2b3; --primitive-gray-6: #686b70; --primitive-gray-7: #4b4d52; --primitive-gray-8: #344054;
+ --primitive-gray-9: #0e1318; --primitive-gray-10: #0e1318; --primitive-brand-6: #6941c6;
+ --primitive-light-brown-1: #faf8ff; --primitive-light-brown-3: #f0ebff; --primitive-light-brown-4: #e4d7fb;
+ --color-success-normal: #2f7613; --color-success-bg: #eaf1e7; --color-error-normal: #b53333; --color-error-bg: #f8ebeb;
+ --color-warning-normal: #8a6108; --color-warning-bg: #fff7e5; --color-info-normal: #2563eb; --color-info-bg: #eef4ff;
+ --color-ai-normal: #6941c6; --color-ai-bg: #f0ebff;
+ --color-text-primary: #0e1318; --color-text-secondary: #4b4d52; --color-text-tertiary: #686b70; --color-text-quaternary: #686b70; --color-text-brand: #6941c6;
+ --color-border-primary: #e4e7ec; --color-border-secondary: #e4e7ec; --color-fill-primary: #f8f9fc; --color-fill-white: #fff;
+ --color-list-hover: #f2eefb; --color-nav-bg: #faf8ff; --color-selected-bg: #f0ebff; --color-selected-text: #6941c6; --color-nav-icon: #7c669c;
+ --category-insights: #456de5; --category-human: #8b3df3; --category-image: #ee37a2; --category-video: #ef7b24; --category-download: #00a9b2;
+ --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px; --space-xl: 24px; --space-2xl: 32px; --space-3xl: 40px;
+ --radius-s: 8px; --radius-m: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+ --shadow-bottom: 0 2px 8px rgba(16,24,40,.03); --shadow-top: 0 8px 32px rgba(16,24,40,.12);
+ --sidebar-width: 232px; --sidebar-collapsed: 80px;
+}

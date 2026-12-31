@@ -1,0 +1,114 @@
+/* Web public pages and AI workspace · DESIGN-SYSTEM.md §10 (2026-10-06). */
+html.theme-cloud {
+  --cloud-primary: #2563eb;
+  --cloud-primary-hover: #1d4ed8;
+  --cloud-tint: #edf5ff;
+  --cloud-border: #dce8f6;
+  --primitive-brand-6: #2563eb;
+  --primitive-light-brown-1: #f8fbff;
+  --primitive-light-brown-3: #eaf2ff;
+  --primitive-light-brown-4: #dce8f6;
+  --color-text-brand: #2563eb;
+  --color-list-hover: #f0f6ff;
+  --color-nav-bg: #f8fbff;
+  --color-selected-bg: #eaf2ff;
+  --color-selected-text: #1d4ed8;
+  --color-icon-muted: #686b70;
+  --color-fill-primary: #f6f9fd;
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #6692f1;
+  --el-color-primary-light-5: #92b1f5;
+  --el-color-primary-light-7: #bed0f9;
+  --el-color-primary-light-8: #d3e0fb;
+  --el-color-primary-light-9: #eaf2ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --grad-primary: linear-gradient(135deg, #2563eb 0%, #2563eb 100%);
+  --grad-primary-hover: linear-gradient(135deg, #1d4ed8 0%, #1d4ed8 100%);
+  --grad-shadow: 0 4px 12px rgba(37, 99, 235, .14);
+  --grad-page: linear-gradient(120deg, #f5faff 0%, #eaf3ff 65%, #f9fcff 100%);
+}
+
+.theme-cloud :is(button, a, [role="button"]):focus-visible {
+  outline-color: var(--cloud-primary);
+}
+.theme-cloud .toolkit-shell :is(.sider, .acct) { border-color: var(--cloud-border); }
+.theme-cloud .toolkit-shell .work { background: var(--color-fill-primary); }
+.theme-cloud .el-button--primary.is-plain { border-color: #b8d1f5; }
+.theme-cloud :is(a, button, .is-hover-shadow).vivid-card:hover { border-color: #b8d1f5; }
+
+
+/* New digital-human workspace: retain its layout and map only its paint tokens. */
+html.theme-cloud {
+  --dark-bg: var(--color-fill-primary);
+  --dark-surface: var(--color-fill-white);
+  --dark-surface-raised: var(--color-fill-primary);
+  --dark-sidebar: var(--color-nav-bg);
+  --dark-border: var(--cloud-border);
+  --dark-border-strong: #b8d1f5;
+  --color-cta-bg: var(--cloud-primary);
+  --color-cta-bg-hover: var(--cloud-primary-hover);
+  --color-cta-bg-active: var(--cloud-primary-hover);
+  --color-cta-text: #fff;
+  --color-cta-pill-bg: #fff;
+  --color-cta-pill-bg-hover: var(--cloud-tint);
+  --color-cta-pill-text: var(--color-text-primary);
+}
+
+html.theme-cloud .dh .ws-canvas {
+  background: radial-gradient(70% 50% at 50% 0%, rgba(37, 99, 235, .1), transparent 70%), var(--dark-surface);
+}
+html.theme-cloud .dh .ws-breath {
+  border-color: rgba(37, 99, 235, .25);
+  background: radial-gradient(60% 60% at 30% 30%, rgba(37, 99, 235, .45), transparent 70%), radial-gradient(60% 60% at 70% 70%, rgba(29, 78, 216, .45), transparent 70%), var(--dark-bg);
+}
+html.theme-cloud .dh .ws-upload { background: rgba(37, 99, 235, .02); }
+html.theme-cloud .dh .ws-upload:hover {
+  border-color: rgba(37, 99, 235, .5);
+  background: rgba(37, 99, 235, .05);
+}
+html.theme-cloud .dh .ws-upload-ic { background: rgba(37, 99, 235, .06); }
+html.theme-cloud .dh .ws-history-item { background: rgba(37, 99, 235, .03); }
+html.theme-cloud .dh .ws-history-item:hover { border-color: rgba(37, 99, 235, .4); }
+html.theme-cloud .dh .ws-tabs { background: rgba(37, 99, 235, .05); }
+html.theme-cloud .dh .ws-tab.on { background: rgba(37, 99, 235, .12); }
+
+html.theme-cloud .dh .dhs.required,
+html.theme-cloud .dh .helper.on,
+html.theme-cloud .dh .chip.on,
+html.theme-cloud .dh .preset-kind-button.active,
+html.theme-cloud .dh .preset-card.active,
+html.theme-cloud .dh .preset-card.chosen,
+html.theme-cloud .dh .voice.on { border-color: rgba(37, 99, 235, .55); }
+html.theme-cloud .dh .helper:hover:not(:disabled),
+html.theme-cloud .dh .v-play:hover { border-color: rgba(37, 99, 235, .5); }
+html.theme-cloud .dh .tile.on { border-color: rgba(37, 99, 235, .6); }
+html.theme-cloud .dh .helper.on,
+html.theme-cloud .dh .preset-kind-button.active,
+html.theme-cloud .dh .preset-selected { background: rgba(37, 99, 235, .08); }
+html.theme-cloud .dh .preset-kind-button,
+html.theme-cloud .dh .preset-card,
+html.theme-cloud .dh .voice,
+html.theme-cloud .dh .tile { background: rgba(37, 99, 235, .03); }
+html.theme-cloud .dh .voice.on { background: rgba(37, 99, 235, .07); }
+html.theme-cloud .dh .preset-more-thumb { background: rgba(37, 99, 235, .06); }
+html.theme-cloud .dh .badge { background: rgba(37, 99, 235, .12); }
+html.theme-cloud .dh .dh-pending { background: rgba(37, 99, 235, .04); }
+html.theme-cloud .dh .dot { color: #fff; }
+html.theme-cloud .dh .chip.warn { border-color: var(--color-warning-normal); }
+html.theme-cloud .dh .chip.warn span,
+html.theme-cloud .dh .warn { color: var(--color-warning-normal); }
+html.theme-cloud .dh .res-head { color: var(--color-success-normal); }
+
+html.theme-cloud .dh .at-role button.on { background: rgba(37, 99, 235, .35); }
+html.theme-cloud .dh .at-add.on,
+html.theme-cloud .dh .at-add:hover:not(:disabled) { border-color: rgba(37, 99, 235, .8); }
+
+/* Failed previews contain no media; actual thumbnails, video and editor canvas keep their media paint. */
+html.theme-cloud .dh .preset-thumb:not(.preset-more-thumb):has(> svg),
+html.theme-cloud .dh .preset-preview-fallback,
+html.theme-cloud .preset-preview-dialog .preset-preview-fallback { background: var(--dark-surface); }
+html.theme-cloud [id^="dh-tour-step-"] .tour-skip { color: var(--cloud-primary); }
+
+/* Local aliases for the sample frame and the teleported image editor only. */
+html.theme-cloud .dh { --color-page-bg: var(--color-fill-white); }
+html.theme-cloud .ie-stage { --color-bg-soft: #000; }

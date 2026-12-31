@@ -1,0 +1,18 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic-settings>=2.4
+sqlmodel>=0.0.22
+python-multipart>=0.0.9
+playwright==1.61.0  # 版本与基础镜像 playwright/python:v1.61.0-jammy 内置的 Chromium 对齐；镜像已带浏览器，无需再 `playwright install`
+PyMySQL>=1.1       # MySQL 驱动（dev / prod 均连阿里云 RDS MySQL，必装）
+cryptography>=42   # MySQL 8 caching_sha2_password 认证需要
+defusedxml>=0.7.1  # 微信消息回调 XML：禁用 DTD、实体与外部引用
+pypinyin>=0.51     # 归档路径：中文作者/标题转拼音，避免 OSS 对象名含中文
+redis>=5           # 登录态会话存储（token→user_id，带 TTL）；未配 WXV_REDIS_URL 时回落 DB
+faster-whisper>=1.0  # 视频文案二创·提取文本(ASR)，CPU int8；懒加载+开关，dev 纯源码机可不装也能启动
+Pillow>=10         # 热点工作台 OCR：PyAV(随 faster-whisper 安装) 抽帧后转 JPEG 再送视觉模型；懒加载，缺失时 OCR 明确报错不影响启动
+oss2>=2.18         # 阿里云 OSS（仅服务端）：桌面端版本升级安装包上传，密钥不下发客户端
+alibabacloud_quanmiaolightapp20240801  # 百炼视频理解（视频转文本，平台 AK/SK 签名代理）；懒加载，dev 可不装也能启动
+alibabacloud_videoenhan20200320        # 视频超分 SuperResolveVideo（720P→1440P，BYOK 用户 AK/SK 签名）；懒加载，dev 可不装也能启动
+alibabacloud_ice20201109               # 智能媒体服务 IMS 智能擦除（视频去水印/去字幕，平台 AK/SK 签名）；懒加载，dev 可不装也能启动

@@ -1,0 +1,27 @@
+<template>
+  <section class="ct-card">
+    <h3>{{ $t("我的频道品牌") }}</h3><p class="ct-help">{{ $t("Logo、颜色与受控字体可作用于图片。字幕和声音仅保留为预设，在静态图片中明确不应用。") }}</p>
+    <label>{{ $t("编辑已有品牌") }}<select v-model="selectedId" :disabled="disabled" @change="selectBrand"><option value="">{{ $t("创建新品牌") }}</option><option v-for="brand in brands" :key="brand.id" :value="String(brand.id)">{{ brand.name }}{{ $t(" · 修订 ") }}{{ $t(brand.revision) }} {{ $t(brand.archived ? '· 已归档' : '') }}</option></select></label>
+    <form @submit.prevent="save(false)"><fieldset :disabled="disabled"><div class="ct-grid"><label>{{ $t("品牌名称") }}<input v-model="name" required maxlength="200" /></label><label>{{ $t("受控字体") }}<select :value="values.fontId || ''" @change="setField('fontId',$event.target.value || undefined)"><option value="">{{ $t("跟随模板字体") }}</option><option v-for="font in fonts" :key="font.id" :value="font.id" :disabled="!font.available">{{ $t(font.label) }}{{ $t(font.available ? '' : ' · 不可用') }}</option></select></label>
+      <label v-for="field in colors" :key="field">{{ $t(STYLE_LABELS[field]) }}<div class="ct-inline"><input type="color" :value="values[field] || defaults[field]" @input="setField(field,$event.target.value)" /><button type="button" :disabled="!(field in values)" @click="setField(field,undefined)">{{ $t("不覆盖") }}</button></div><span class="ct-help">{{ $t(field in values ? '已设置' : '跟随模板') }}</span></label>
+      <label v-for="field in ['titleSize','bodySize']" :key="field">{{ $t(STYLE_LABELS[field]) }}<input type="number" :min="field === 'titleSize' ? 24 : 20" :max="field === 'titleSize' ? 120 : 64" :value="values[field] ?? ''" :placeholder="$t(&quot;留空为模板默认&quot;)" @input="setField(field,$event.target.value === '' ? undefined : Number($event.target.value))" /></label><TemplateAssetSelect :label="$t(&quot;品牌 Logo&quot;)" empty-label="不设置 Logo" :model-value="values.logoRef" :assets="assets" :client="client" :disabled="disabled" @update:model-value="setField('logoRef',$event)" />
+      <label>{{ $t("个人音色（静态图片不应用）") }}<select :value="values.voiceRef?.id || ''" @change="selectVoice"><option value="">{{ $t("不设置音色") }}</option><option v-for="voice in voices" :key="voice.id" :value="String(voice.id)">{{ voice.name }}</option></select><span class="ct-help">{{ $t(voiceError || '只显示本人已复刻音色；保存不会发起配音。') }}</span></label>
+    </div><details><summary>{{ $t("字幕预设（静态图片不应用）") }}</summary><label class="ct-check"><input type="checkbox" :checked="!!values.subtitle" @change="toggleSubtitle($event.target.checked)" />{{ $t("保存基础字幕样式") }}</label><div v-if="values.subtitle" class="ct-grid"><label>{{ $t("字幕字体") }}<input v-model="values.subtitle.font" maxlength="100" /></label><label>{{ $t("字号") }}<input v-model.number="values.subtitle.size" type="number" min="12" max="120" /></label><label>{{ $t("颜色") }}<input v-model="values.subtitle.color" type="color" /></label><label>{{ $t("描边色") }}<input v-model="values.subtitle.stroke" type="color" /></label><label>{{ $t("描边宽") }}<input v-model.number="values.subtitle.strokeWidth" type="number" min="0" max="20" /></label><label>{{ $t("垂直边距") }}<input v-model.number="values.subtitle.marginV" type="number" min="0" max="1920" /></label><label>{{ $t("位置") }}<select v-model="values.subtitle.align"><option value="top">{{ $t("顶部") }}</option><option value="center">{{ $t("中部") }}</option><option value="bottom">{{ $t("底部") }}</option></select></label></div></details><div class="ct-actions"><button type="submit">{{ $t(selectedId ? '保存品牌新修订' : '保存新品牌') }}</button><button v-if="selectedId" type="button" @click="save(true)">{{ $t(selected?.archived ? '恢复品牌' : '归档品牌') }}</button><button v-if="selectedId" type="button" @click="selectedId = ''; revision = 0">{{ $t("另存为新品牌") }}</button></div></fieldset></form>
+  </section>
+</template>
+<script setup>
+import {computed,ref} from 'vue'
+import {clone} from '../../creationTemplates/layoutSchema.mjs'
+import {STYLE_LABELS} from '../../creationTemplates/brandResolver.mjs'
+import TemplateAssetSelect from './TemplateAssetSelect.vue'
+const props=defineProps({brands:{type:Array,default:()=>[]},assets:{type:Array,default:()=>[]},fonts:{type:Array,default:()=>[]},voices:{type:Array,default:()=>[]},client:Object,voiceError:String,disabled:Boolean})
+const emit=defineEmits(['save'])
+const selectedId=ref(''),name=ref(''),values=ref({}),revision=ref(0)
+const selected=computed(()=>props.brands.find(b=>String(b.id)===selectedId.value))
+const colors=['background','titleColor','bodyColor','accentColor'],defaults={background:'#F8F9FC',titleColor:'#0E1318',bodyColor:'#4B4D52',accentColor:'#6941C6'}
+function selectBrand(){const brand=selected.value;name.value=brand?.name||'';values.value=clone(brand?.content||{});revision.value=brand?.revision||0}
+function setField(key,value){if(value===undefined)delete values.value[key];else values.value[key]=value}
+function selectVoice(event){const id=event.target.value;values.value.voiceRef=id?{namespace:'voice_profile',id,version:'1',storage_scope:'cloud',device_ref:''}:null}
+function toggleSubtitle(enabled){values.value.subtitle=enabled?{font:'Noto Sans CJK SC',size:56,color:'#FFFFFF',stroke:'#000000',strokeWidth:3,align:'bottom',marginV:180}:null}
+function save(toggleArchive){emit('save',{id:selectedId.value?Number(selectedId.value):null,expectedRev:revision.value,name:name.value,values:clone(values.value),archived:toggleArchive?!selected.value.archived:!!selected.value?.archived})}
+</script>
