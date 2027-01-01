@@ -1,8 +1,8 @@
 """系统设置（setting 表）的元数据：单一数据源。
 
 同时驱动三处，避免各处硬编码字段：
-  - db.seed_settings：首启把 .env 现值播种进库（is_secret 项加密）
-  - settings_store：类型转换、.env 兜底、敏感项解解密
+  - db.seed_settings：首启补齐缺失的设置项，敏感项留空
+  - settings_store：类型转换、.env 兜底、敏感项解密
   - /api/admin/settings + 前端『系统设置』：分组、标签、控件类型、脱敏
 
 约定：key 与 app/core/config.py 的字段名一致，这样 .env 兜底就是 getattr(settings, key)。
@@ -154,7 +154,7 @@ SETTING_DEFS = [
     # 所有百炼官方调用共用此配置，不按工具新增独立 Key。
     {"key": "builtin_dashscope_key", "group": "AI 能力", "type": "str", "is_secret": True,
      "label": "内置百炼 Key",  "note": "全平台百炼官方调用统一配置：AI 代理、视频理解（视觉/对白/OCR/融合）、语音转写及数字人百炼能力共用，无需在各工具重复填写。"
-                                      "数据库配置优先，环境变量兜底；敏感：加密存储、只写不回显。现有数字人客户端链路仅对有权限会员下发；模型权限及额度需覆盖已启用功能。"},
+                                      "仅服务端使用，不向客户端下发。后台写入时加密存储、只写不回显。模型权限及额度需覆盖已启用功能。"},
     {"key": "builtin_deepseek_key", "group": "AI 能力", "type": "str", "is_secret": True,
      "label": "内置 DeepSeek Key", "note": "数字人提示词解析及互动评论的平台模式共用；仅服务端使用，数据库加密存储、只写不回显。有效 VIP/SVIP 免费调用。"},
     {"key": "sk_daily_limit", "group": "AI 能力", "type": "int", "is_secret": False,

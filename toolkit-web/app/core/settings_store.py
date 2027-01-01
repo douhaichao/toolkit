@@ -100,8 +100,8 @@ def _load(key: str, default: Any) -> tuple[Any, bool]:
                 if not crypto.is_encrypted(raw):
                     raise ValueError("Secret requires encrypted storage")
                 raw = crypto.decrypt(raw)
-            except Exception:  # noqa: BLE001  解密失败(主密钥缺失/被轮换) → 回落 .env，并显式告警
-                logger.warning("配置项 %s 解密失败，已回落 .env（请检查 WXV_SECRET_KEY）", key)
+            except Exception:  # noqa: BLE001  非密文或解密失败时拒绝使用该项
+                logger.warning("配置项 %s 解密失败，已停用该值（请检查密文和 WXV_SECRET_KEY）", key)
                 return "", False
         return _coerce(typ, raw), True
 
